@@ -130,22 +130,70 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INFRA-01 through INFRA-05 | Phase 1 | Pending |
-| LLM-01 through LLM-08 | Phase 1 | Pending |
-| INPUT-01 through INPUT-05 | Phase 2 | Pending |
-| SENT-01 through SENT-05 | Phase 2 | Pending |
-| WATCH-01 through WATCH-05 | Phase 2 | Pending |
-| GUARD-01 through GUARD-05 | Phase 2 | Pending |
-| COUNCIL-01 through COUNCIL-05 | Phase 3 | Pending |
-| REPORT-01 through REPORT-05 | Phase 4 | Pending |
-| UX-01 through UX-05 | Phase 4 | Pending |
-| QUALITY-01 through QUALITY-04 | Phase 5 | Pending |
+| INFRA-01 | Phase 1: Foundation & LLM Abstraction | Pending |
+| INFRA-02 | Phase 1: Foundation & LLM Abstraction | Pending |
+| INFRA-03 | Phase 1: Foundation & LLM Abstraction | Pending |
+| INFRA-04 | Phase 1: Foundation & LLM Abstraction | Pending |
+| INFRA-05 | Phase 1: Foundation & LLM Abstraction | Pending |
+| LLM-01 | Phase 1: Foundation & LLM Abstraction | Pending |
+| LLM-02 | Phase 1: Foundation & LLM Abstraction | Pending |
+| LLM-03 | Phase 1: Foundation & LLM Abstraction | Pending |
+| LLM-04 | Phase 1: Foundation & LLM Abstraction | Pending |
+| LLM-05 | Phase 1: Foundation & LLM Abstraction | Pending |
+| LLM-06 | Phase 1: Foundation & LLM Abstraction | Pending |
+| LLM-07 | Phase 1: Foundation & LLM Abstraction | Pending |
+| LLM-08 | Phase 1: Foundation & LLM Abstraction | Pending |
+| INPUT-01 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| INPUT-02 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| INPUT-03 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| INPUT-04 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| INPUT-05 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| SENT-01 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| SENT-02 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| SENT-03 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| SENT-04 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| SENT-05 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| WATCH-01 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| WATCH-02 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| WATCH-03 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| WATCH-04 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| WATCH-05 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| GUARD-01 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| GUARD-02 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| GUARD-03 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| GUARD-04 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| GUARD-05 | Phase 2: Expert Modules & Input Pipeline | Pending |
+| COUNCIL-01 | Phase 3: Council Synthesis & Verdict | Pending |
+| COUNCIL-02 | Phase 3: Council Synthesis & Verdict | Pending |
+| COUNCIL-03 | Phase 3: Council Synthesis & Verdict | Pending |
+| COUNCIL-04 | Phase 3: Council Synthesis & Verdict | Pending |
+| COUNCIL-05 | Phase 3: Council Synthesis & Verdict | Pending |
+| UX-01 | Phase 4: Dashboard, Reports & Polish | Pending |
+| UX-02 | Phase 4: Dashboard, Reports & Polish | Pending |
+| UX-03 | Phase 4: Dashboard, Reports & Polish | Pending |
+| UX-04 | Phase 4: Dashboard, Reports & Polish | Pending |
+| UX-05 | Phase 4: Dashboard, Reports & Polish | Pending |
+| REPORT-01 | Phase 4: Dashboard, Reports & Polish | Pending |
+| REPORT-02 | Phase 4: Dashboard, Reports & Polish | Pending |
+| REPORT-03 | Phase 4: Dashboard, Reports & Polish | Pending |
+| REPORT-04 | Phase 4: Dashboard, Reports & Polish | Pending |
+| REPORT-05 | Phase 4: Dashboard, Reports & Polish | Pending |
+| QUALITY-01 | Phase 4: Dashboard, Reports & Polish | Pending |
+| QUALITY-02 | Phase 4: Dashboard, Reports & Polish | Pending |
+| QUALITY-03 | Phase 4: Dashboard, Reports & Polish | Pending |
+| QUALITY-04 | Phase 4: Dashboard, Reports & Polish | Pending |
 
 **Coverage:**
-- v1 requirements: 42 total
-- Mapped to phases: 42
+- v1 requirements: 52 total
+- Mapped to phases: 52
 - Unmapped: 0 ✓
+
+**By Phase:**
+- Phase 1 (Foundation & LLM Abstraction): 13 requirements (INFRA × 5, LLM × 8)
+- Phase 2 (Expert Modules & Input Pipeline): 20 requirements (INPUT × 5, SENT × 5, WATCH × 5, GUARD × 5)
+- Phase 3 (Council Synthesis & Verdict): 5 requirements (COUNCIL × 5)
+- Phase 4 (Dashboard, Reports & Polish): 14 requirements (UX × 5, REPORT × 5, QUALITY × 4)
 
 ---
 *Requirements defined: 2026-04-05*
-*Last updated: 2026-04-05 after initial definition*
+*Last updated: 2026-04-05 — Traceability updated with 4-phase roadmap (corrected count: 52 requirements, not 42)*
