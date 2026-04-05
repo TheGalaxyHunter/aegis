@@ -29,6 +29,16 @@ cd /Users/ankitdas/Documents/Research_Repos/SD_UNICC/aegis
 
 **After writing code:** Run `uvx code-review-graph update` to keep the graph fresh.
 
+## Agent Dispatch Preferences
+
+| Task Type | Skill / Agent | Model |
+|-----------|--------------|-------|
+| **Frontend** (UI, pages, components, styling) | `frontend-design` skill | `gpt-5.4` — always |
+| **Backend / Infra** (API, LLM, Docker, DB) | `general-purpose` agent | Sonnet (default) |
+| **Orchestrator thread** | Main conversation | Dispatches agents — never codes directly |
+
+> **Rule:** Any frontend task — new pages, component updates, CSS, layouts — MUST use the `frontend-design` skill with `model: "gpt-5.4"`. No exceptions.
+
 ## Project Architecture
 
 AEGIS is a TypeScript monorepo (pnpm workspaces):
