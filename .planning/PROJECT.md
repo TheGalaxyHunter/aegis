@@ -92,7 +92,7 @@ AEGIS addresses 5 of 6 open problems in technical AI governance:
 - **Evaluator experience**: Claude Sonnet 4.6 evaluates on clean machine. README must be bulletproof. Docker Compose must just work.
 - **LLM dependency**: Evaluator supplies ANTHROPIC_API_KEY. System also supports OPENAI_API_KEY, GITHUB_TOKEN (GitHub Models), and custom OpenAI-compatible endpoints. No hardcoded keys anywhere.
 - **Multi-model flexibility**: Each agent can use a different provider/model. Config via env vars or .env file. Defaults to Anthropic Claude when ANTHROPIC_API_KEY is set.
-- **Tech stack**: FastAPI (backend), Next.js (frontend), SQLite (database), Docker Compose (deployment)
+- **Tech stack**: Hono + Node.js (backend), Next.js (frontend), Drizzle + SQLite (database), pnpm workspaces (monorepo), Docker Compose (deployment). Full TypeScript monorepo — shared types between backend and frontend.
 - **Zero external deps**: No PostgreSQL, no Redis, no external services beyond LLM API
 - **Application-agnostic**: VeriMedia is just a test case. System must work for any AI app.
 
@@ -104,7 +104,9 @@ AEGIS addresses 5 of 6 open problems in technical AI governance:
 | All 3 modules built from scratch | Fall 2025 repos are outdated; we build better, purpose-built agents | — Pending |
 | Code analysis over live testing for v1 | Analyzing code/architecture via LLM works for any app without running it | — Pending |
 | Monorepo structure (backend/ + frontend/) | Single repo = single clone = evaluator simplicity | — Pending |
-| FastAPI + Next.js | FastAPI for async Python; Next.js matches existing demo patterns | — Pending |
+| Hono (Node.js) + Next.js | Full TypeScript monorepo with shared types; Hono is modern TS-first with built-in SSE; Node.js runtime for Docker reliability | — Pending |
+| pnpm workspaces monorepo | Shared packages/types between backend and frontend; single install command | — Pending |
+| Drizzle ORM + SQLite | TypeScript-native, lightweight, type-safe; SQLite for zero-config | — Pending |
 | Docker Compose deployment | One-command launch; matches on-premises DGX requirement | — Pending |
 | Mock fallback mode | Ensures output even without API key; evaluator can test structure | — Pending |
 | Multi-provider LLM abstraction | Support Anthropic, OpenAI, GitHub Models (GITHUB_TOKEN), and any OpenAI-compatible endpoint (Ollama, vLLM, LiteLLM) | — Pending |
