@@ -66,6 +66,7 @@ aegis/
 
 - **TypeScript everywhere** — shared types in `@aegis/shared`
 - **LLM calls** go through `apps/api/src/llm/registry.ts` — never call SDKs directly
+- **LLM provider priority**: anthropic → copilot → openai → github → custom → mock. The Copilot provider (`copilot.ts`) exchanges a GitHub OAuth token for a short-lived Copilot token and calls `api.githubcopilot.com/chat/completions`, giving access to premium models like `copilot/gpt-5.4` and `copilot/claude-sonnet-4.5`.
 - **Expert modules** implement `ExpertModule` interface from `experts/base.ts`
 - **Verdict logic**: algorithmic verdict always computed first (no LLM needed), LLM enhances narrative only
 - **Env vars for config** — never hardcode API keys or model names
