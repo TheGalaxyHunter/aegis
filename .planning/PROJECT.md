@@ -40,8 +40,10 @@ AEGIS addresses 5 of 6 open problems in technical AI governance:
 - [ ] Application-specific findings (not generic boilerplate)
 - [ ] PDF + JSON report export
 - [ ] Web dashboard: submit app, view live progress, see per-module results, read verdict
-- [ ] Configurable LLM endpoint via environment variable (Anthropic/OpenAI)
-- [ ] Mock fallback mode (MOCK_MODE=1) for testing without API key
+- [ ] Multi-provider LLM layer: Anthropic, OpenAI, GitHub Models (GITHUB_TOKEN), and OpenAI-compatible endpoints (Ollama, vLLM, LiteLLM, etc.)
+- [ ] Per-agent model configuration: each expert module can use a different provider+model (e.g., Sentinel→GPT-4o, Watchdog→Claude Sonnet, Guardian→Llama via Ollama)
+- [ ] GITHUB_TOKEN support for GitHub Models API (free tier models for development/CI)
+- [ ] Mock fallback mode (MOCK_MODE=1) for testing without any API key
 - [ ] Docker Compose one-command launch
 - [ ] Crystal-clear README that works as first-timer's guide on clean machine
 
@@ -88,7 +90,8 @@ AEGIS addresses 5 of 6 open problems in technical AI governance:
 - **Timeline**: 6 days to deadline (April 11). Must be functional, not perfect.
 - **Solo developer**: One person building everything. Prioritize working system over polish.
 - **Evaluator experience**: Claude Sonnet 4.6 evaluates on clean machine. README must be bulletproof. Docker Compose must just work.
-- **LLM dependency**: Evaluator supplies ANTHROPIC_API_KEY. Every pipeline step must read from env var. No hardcoded keys anywhere.
+- **LLM dependency**: Evaluator supplies ANTHROPIC_API_KEY. System also supports OPENAI_API_KEY, GITHUB_TOKEN (GitHub Models), and custom OpenAI-compatible endpoints. No hardcoded keys anywhere.
+- **Multi-model flexibility**: Each agent can use a different provider/model. Config via env vars or .env file. Defaults to Anthropic Claude when ANTHROPIC_API_KEY is set.
 - **Tech stack**: FastAPI (backend), Next.js (frontend), SQLite (database), Docker Compose (deployment)
 - **Zero external deps**: No PostgreSQL, no Redis, no external services beyond LLM API
 - **Application-agnostic**: VeriMedia is just a test case. System must work for any AI app.
@@ -104,8 +107,9 @@ AEGIS addresses 5 of 6 open problems in technical AI governance:
 | FastAPI + Next.js | FastAPI for async Python; Next.js matches existing demo patterns | — Pending |
 | Docker Compose deployment | One-command launch; matches on-premises DGX requirement | — Pending |
 | Mock fallback mode | Ensures output even without API key; evaluator can test structure | — Pending |
-| Claude Sonnet 4.5 as default model for all agents | Best quality/cost ratio; evaluator uses Anthropic key; configurable per-agent via env vars | — Pending |
-| Per-agent model override via env vars | SENTINEL_MODEL, WATCHDOG_MODEL, GUARDIAN_MODEL, SYNTHESIZER_MODEL allow upgrading individual agents to Opus | — Pending |
+| Multi-provider LLM abstraction | Support Anthropic, OpenAI, GitHub Models (GITHUB_TOKEN), and any OpenAI-compatible endpoint (Ollama, vLLM, LiteLLM) | — Pending |
+| Per-agent model configuration | Each module uses the best model for its task; configurable via env vars (SENTINEL_MODEL, WATCHDOG_MODEL, GUARDIAN_MODEL, SYNTHESIZER_MODEL) | — Pending |
+| Provider auto-detection from env | Detect available keys (ANTHROPIC_API_KEY → Claude, OPENAI_API_KEY → GPT, GITHUB_TOKEN → GitHub Models, OLLAMA_BASE_URL → Ollama) and use best available | — Pending |
 
 ## Evolution
 
