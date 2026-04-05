@@ -2,23 +2,32 @@
 
 ## Code Review Graph
 
-A knowledge graph is available for this codebase via the `code-review-graph` MCP tools.
+A knowledge graph (222 nodes, 1258 edges) is available for this codebase. **Always query the graph before scanning files manually.**
 
-**Always prefer graph tools over manual file scanning:**
+### For MCP-enabled sessions (interactive Claude Code):
+- Use `semantic_search_nodes_tool`, `query_graph_tool`, `get_impact_radius_tool`, `get_review_context_tool`, `detect_changes_tool`
 
-- Use `semantic_search_nodes_tool` to find classes, functions, or types by name or keyword.
-- Use `query_graph_tool` with patterns like `callers_of`, `callees_of`, `imports_of`, `importers_of`, `children_of`, `tests_for`, `inheritors_of`, or `file_summary` to explore relationships.
-- Use `get_impact_radius_tool` to understand the blast radius of changes.
-- Use `get_review_context_tool` for token-efficient review context.
-- Use `detect_changes_tool` for risk-scored change impact before committing.
-- Use `list_graph_stats_tool` to check graph health.
-- Fall back to Grep/Glob/Read only when the graph does not cover what you need.
+### For all agents (including sub-agents via bash):
+Use `./scripts/graph-query.sh` to query the graph directly:
 
-**Keep the graph updated:**
 ```bash
-code-review-graph update    # After making changes
-code-review-graph status    # Check graph health
+cd /Users/ankitdas/Documents/Research_Repos/SD_UNICC/aegis
+
+./scripts/graph-query.sh overview              # Codebase summary (nodes, edges, languages)
+./scripts/graph-query.sh functions evaluate.ts  # List functions in a file
+./scripts/graph-query.sh classes               # List all classes
+./scripts/graph-query.sh callers <func_name>   # Who calls this function?
+./scripts/graph-query.sh callees <func_name>   # What does this function call?
+./scripts/graph-query.sh imports <file>        # What does this file import?
+./scripts/graph-query.sh importers <file>      # What files import this?
+./scripts/graph-query.sh file <file_substr>    # All nodes in a file
+./scripts/graph-query.sh search <keyword>      # Full-text search by name
+./scripts/graph-query.sh risk                  # Risk-scored change analysis
 ```
+
+**Before writing code:** Always run `./scripts/graph-query.sh file <target>` and `./scripts/graph-query.sh callers <function>` to understand what you're touching and what depends on it.
+
+**After writing code:** Run `uvx code-review-graph update` to keep the graph fresh.
 
 ## Project Architecture
 
